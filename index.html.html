@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Force PWS Site Builder | Client Website Intake Form</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060B19',
+              900: '#0B132B',
+              800: '#1C2541',
+              700: '#2A365C',
+            },
+            cyan: {
+              400: '#38BDF8',
+              500: '#00B4D8',
+              600: '#0096C7',
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Custom subtle grid background for header */
+    .hero-grid {
+      background-image: radial-gradient(rgba(0, 180, 216, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Print / PDF Export Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-header {
+        background: #0B132B !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 16px 20px !important;
+        border-radius: 12px !important;
+        margin-bottom: 16px !important;
+      }
+      .form-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        margin-bottom: 14px !important;
+        padding: 16px !important;
+      }
+      input, textarea, select {
+        border: 1px solid #94a3b8 !important;
+        background: #f8fafc !important;
+        color: #0f172a !important;
+      }
+      .print-only-summary {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-navy-900 text-white border border-cyan-500/40 shadow-2xl rounded-2xl px-5 py-3.5 flex items-center gap-3 max-w-sm">
+      <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div>
+        <p id="toastTitle" class="font-semibold text-sm text-white">Copied to Clipboard!</p>
+        <p id="toastMsg" class="text-xs text-slate-300 mt-0.5">Ready to paste into text or email.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Brand Header -->
+  <header class="print-header bg-navy-900 text-white border-b border-navy-700 hero-grid relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-7 sm:py-9 relative z-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+        
+        <!-- Logo & Brand Title -->
+        <div class="flex items-center gap-4">
+          <!-- Logo Container (Default SVG or Custom Uploaded Logo) -->
+          <div id="brandLogoWrapper" class="relative group shrink-0">
+            <div id="defaultSvgLogo" class="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-gradient-to-br from-navy-800 to-navy-950 border border-cyan-500/40 shadow-lg shadow-cyan-500/10 flex items-center justify-center p-2">
+              <!-- Custom Force PWS Shield & Pressure Nozzle/Wave Emblem -->
+              <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Force PWS Emblem">
+                <defs>
+                  <linearGradient id="shieldGrad" x1="10" y1="8" x2="70" y2="74" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00B4D8" />
+                    <stop offset="100%" stop-color="#0284C7" />
+                  </linearGradient>
+                  <linearGradient id="goldAccent" x1="20" y1="20" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FBBF24" />
+                    <stop offset="100%" stop-color="#F59E0B" />
+                  </linearGradient>
+                </defs>
+                <!-- Outer Shield -->
+                <path d="M40 6L68 17V39C68 56.5 56 68.5 40 74C24 68.5 12 56.5 12 39V17L40 6Z" fill="#0B132B" stroke="url(#shieldGrad)" stroke-width="3.5" />
+                <!-- Inner Shield Highlight -->
+                <path d="M40 12L62 20.5V38.5C62 52.8 52.2 62.8 40 67.6C27.8 62.8 18 52.8 18 38.5V20.5L40 12Z" fill="#1C2541" fill-opacity="0.7" />
+                <!-- Pressure Spray Nozzle / Lance -->
+                <path d="M25 50L44 31" stroke="url(#goldAccent)" stroke-width="4" stroke-linecap="round" />
+                <path d="M42 29L48 23L52 27L46 33L42 29Z" fill="#FBBF24" />
+                <!-- High-Pressure Spray Fan Rays -->
+                <path d="M51 22L61 15" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M53 25L64 23" stroke="#00B4D8" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M52 29L62 33" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+                <!-- Dynamic Water Wave Base -->
+                <path d="M21 53C27 49 33 57 40 53C47 49 53 57 59 53" stroke="#00B4D8" stroke-width="3" stroke-linecap="round" />
+                <path d="M25 60C30 57 35 63 40 60C45 57 50 63 55 60" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <!-- Custom Uploaded Logo Image Slot (Hidden until uploaded) -->
+            <img id="customBrandLogoImg" src="" alt="Force PWS Logo" class="hidden w-16 h-16 sm:w-18 sm:h-18 rounded-2xl object-contain bg-navy-800 border border-cyan-500/40 p-1.5 shadow-lg" />
+          </div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-semibold tracking-wide uppercase mb-1.5">
+              <span>Force Power-Washing Solutions</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              Force PWS <span class="text-cyan-400">Site Builder</span>
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base mt-1">
+              Client Website Intake &amp; Booking Setup Form
+            </p>
+          </div>
+        </div>
+
+        <!-- Owner Logo Customization Button (Subtle, unobtrusive) -->
+        <div class="no-print flex sm:flex-col items-center sm:items-end gap-2">
+          <label for="ownerLogoUpload" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-600/70 text-xs font-medium text-slate-200 transition">
+            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span id="logoUploadLabel">Swap Company Logo</span>
+          </label>
+          <input type="file" id="ownerLogoUpload" accept="image/*" class="hidden" />
+          <button type="button" id="resetLogoBtn" class="hidden text-[11px] text-slate-400 hover:text-cyan-400 underline">
+            Reset to Default Emblem
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="no-print mt-6 pt-5 border-t border-navy-700/80">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-300 mb-2">
+          <span>Form Completion</span>
+          <span id="progressText" class="text-cyan-400 font-semibold">0% Complete</span>
+        </div>
+        <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden border border-navy-700">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-500 to-gold-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Form Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10">
+    
+    <!-- Intro Instructions Banner -->
+    <div class="no-print bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 mb-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Quick &amp; Easy Website Setup</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+            Fill out what you have below so we can build your site and connect your bookings. When finished, tap <strong class="text-slate-800">Copy Formatted Summary</strong> and paste it straight into your text message!
+          </p>
+        </div>
+      </div>
+      <button type="button" id="clearFormBtn" class="self-start sm:self-center shrink-0 text-xs font-medium text-slate-500 hover:text-rose-600 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-rose-200 transition">
+        Clear Form
+      </button>
+    </div>
+
+    <form id="intakeForm" novalidate class="space-y-7">
+
+      <!-- ========================================================= -->
+      <!-- SECTION 1: BUSINESS BASICS                                -->
+      <!-- ========================================================= -->
+      <section class="form-card bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+        <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
+          <span class="w-8 h-8 rounded-xl bg-navy-900 text-cyan-400 font-bold text-sm flex items-center justify-center shrink-0">1</span>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Business Basics</h2>
+            <p class="text-xs text-slate-500">Core details displayed on your homepage and header</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Business Name -->
+          <div>
+            <label for="businessName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Business Name <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="businessName" name="businessName" required placeholder="e.g., Nayeli's Beauty Studio"
+              class="track-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition" />
+            <p id="err-businessName" class="hidden text-xs text-rose-600 mt-1 font-medium">Please enter your business name.</p>
+          </div>
+
+          <!-- Tagline / Slogan -->
+          <div>
+            <label for="tagline" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Tagline / Slogan <span class="text-xs font-normal text-slate-400">(Optional)</span>
+            </label>
+            <input type="text" id="tagline" name="tagline" placeholder="e.g., Enhancing your natural glow every day"
+              class="track-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition" />
+          </div>
+
+          <!-- Short Business Description -->
+          <div class="sm:col-span-2">
+            <label for="businessDesc" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              What You Do <span class="text-xs font-normal text-slate-500">(1–2 sentences for your homepage intro)</span>
+            </label>
+            <textarea id="businessDesc" name="businessDesc" rows="3" placeholder="Tell customers what makes your business special, who you help, and what you specialize in..."
+              class="track-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition"></textarea>
+          </div>
+
+          <!-- Service Area / Location -->
+          <div>
+            <label for="serviceArea" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Service Area or Location
+            </label>
+            <input type="text" id="serviceArea" name="serviceArea" placeholder="Cities served, or street address if clients visit you"
+              class="track-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition" />
+          </div>
+
+          <!-- Business Hours -->
+          <div>
+            <label for="businessHours" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Business Hours
+            </label>
+            <input type="text" id="businessHours" name="businessHours" placeholder="e.g., Mon–Sat: 9 AM – 6 PM, Sun: Closed"
+              class="track-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 2: SERVICES & PRICING                             -->
+      <!-- ========================================================= -->
+      <section class="form-card bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-navy-900 text-cyan-400 font-bold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Services &amp; Pricing</h2>
+              <p class="text-xs text-slate-500">List your main services or packages (write "Starting at $X" or "Request a Quote" if prices vary)</p>
+            </div>
+          </div>
+          <button type="button" id="addServiceBtn" class="no-print self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold shadow-sm transition">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Add Service / Package</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Services Container -->
+        <div id="servicesList" class="space-y-4">
+          <!-- Populated by JavaScript (3 default rows) -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 3: CONTACT & BOOKING SETUP                        -->
+      <!-- ========================================================= -->
+      <section class="form-card bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+        <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
+          <span class="w-8 h-8 rounded-xl bg-navy-900 text-cyan-400 font-bold text-sm flex items-center justify-center shrink-0">3</span>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Contact &amp; Booking Setup</h2>
+            <p class="text-xs text-slate-500">How customers call, message, and book appointments with you</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+          <!-- Business Phone -->
+          <div>
+            <label for="businessPhone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Business Phone Number <span class="text-rose-500">*</span>
+            </label>
+            <input type="tel" id="businessPhone" name="businessPhone" required placeholder="(555) 123-4567"
+              class="track-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition" />
+            <p id="err-contact" class="hidden text-xs text-rose-600 mt-1 font-medium">Please provide at least a phone number or email address.</p>
+          </div>
+
+          <!-- Business Email -->
+          <div>
+            <label for="businessEmail" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Business Email <span class="text-xs font-normal text-slate-500">(For booking alerts)</span>
+            </label>
+            <input type="email" id="businessEmail" name="businessEmail" placeholder="you@yourbusiness.com"
+              class="track-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition" />
+          </div>
+        </div>
+
+        <!-- Booking Preference Radio Cards -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-slate-800 mb-2.5">
+            How do you want customers to book?
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Option A: Existing Booking App -->
+            <label id="bookingCardExisting" class="cursor-pointer relative flex items-start gap-3 p-4 rounded-xl border-2 border-cyan-500 bg-cyan-50/40 transition">
+              <input type="radio" name="bookingType" value="existing_app" checked class="mt-1 accent-cyan-600 w-4 h-4" />
+              <div>
+                <span class="block text-sm font-bold text-slate-900">I already use a booking app</span>
+                <span class="block text-xs text-slate-600 mt-0.5">Link "Book Now" buttons straight to Square, Booksy, Calendly, GlossGenius, etc.</span>
+              </div>
+            </label>
+
+            <!-- Option B: Custom Site Booking Form -->
+            <label id="bookingCardForm" class="cursor-pointer relative flex items-start gap-3 p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition">
+              <input type="radio" name="bookingType" value="website_form" class="mt-1 accent-cyan-600 w-4 h-4" />
+              <div>
+                <span class="block text-sm font-bold text-slate-900">Build a booking form on my site</span>
+                <span class="block text-xs text-slate-600 mt-0.5">Visitors pick a service &amp; date on your website and their request goes right to you.</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Conditional Panel A: Existing Booking App Details -->
+          <div id="existingAppPanel" class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bookingAppName" class="block text-xs font-semibold text-slate-700 mb-1">
+                Which booking app do you use?
+              </label>
+              <input type="text" id="bookingAppName" placeholder="e.g., Square, Booksy, Calendly, GlossGenius"
+                class="track-field w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+            <div>
+              <label for="bookingAppUrl" class="block text-xs font-semibold text-slate-700 mb-1">
+                Your Booking Link (URL)
+              </label>
+              <input type="url" id="bookingAppUrl" placeholder="https://book.squareup.com/..."
+                class="track-field w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+          </div>
+
+          <!-- Conditional Panel B: Website Form Fields Selector -->
+          <div id="websiteFormPanel" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-semibold text-slate-700 mb-2.5">Select the fields you want on your website booking/quote form:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-800 bg-white px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" name="formFields" value="Full Name" checked class="accent-cyan-600 rounded" />
+                <span>Full Name</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-800 bg-white px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" name="formFields" value="Phone Number" checked class="accent-cyan-600 rounded" />
+                <span>Phone Number</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-800 bg-white px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" name="formFields" value="Email Address" checked class="accent-cyan-600 rounded" />
+                <span>Email Address</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-800 bg-white px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" name="formFields" value="Service Needed" checked class="accent-cyan-600 rounded" />
+                <span>Service Needed</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-800 bg-white px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" name="formFields" value="Preferred Date & Time" checked class="accent-cyan-600 rounded" />
+                <span>Preferred Date/Time</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-800 bg-white px-3 py-2 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" name="formFields" value="Notes / Details" checked class="accent-cyan-600 rounded" />
+                <span>Notes / Details</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media Links -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-800 mb-2">
+            Social Media Links <span class="text-xs font-normal text-slate-400">(Handles or URLs)</span>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3 flex items-center text-xs font-bold text-slate-400">IG</span>
+              <input type="text" id="socialInstagram" placeholder="Instagram (@handle or link)"
+                class="track-field w-full rounded-xl border border-slate-300 pl-9 pr-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3 flex items-center text-xs font-bold text-slate-400">FB</span>
+              <input type="text" id="socialFacebook" placeholder="Facebook page name or link"
+                class="track-field w-full rounded-xl border border-slate-300 pl-9 pr-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3 flex items-center text-xs font-bold text-slate-400">TT</span>
+              <input type="text" id="socialTikTok" placeholder="TikTok (@handle or link)"
+                class="track-field w-full rounded-xl border border-slate-300 pl-9 pr-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3 flex items-center text-xs font-bold text-slate-400">WEB</span>
+              <input type="text" id="socialOther" placeholder="Other (Google Business, Yelp, etc.)"
+                class="track-field w-full rounded-xl border border-slate-300 pl-11 pr-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 4: LOOK, BRANDING & PHOTOS                        -->
+      <!-- ========================================================= -->
+      <section class="form-card bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+        <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
+          <span class="w-8 h-8 rounded-xl bg-navy-900 text-cyan-400 font-bold text-sm flex items-center justify-center shrink-0">4</span>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Look, Branding &amp; Photos</h2>
+            <p class="text-xs text-slate-500">Colors, style vibe, logo, and photos for your website</p>
+          </div>
+        </div>
+
+        <!-- Logo Status & Preview -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-slate-800 mb-2">
+            Your Business Logo
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+            <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 transition">
+              <input type="radio" name="logoStatus" value="I will text/email my logo file" checked class="accent-cyan-600" />
+              <span class="text-xs font-semibold text-slate-800">I'll text/email my logo</span>
+            </label>
+            <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 transition">
+              <input type="radio" name="logoStatus" value="Uploaded preview below" class="accent-cyan-600" />
+              <span class="text-xs font-semibold text-slate-800">Preview logo here</span>
+            </label>
+            <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 transition">
+              <input type="radio" name="logoStatus" value="Need a clean text/icon logo created" class="accent-cyan-600" />
+              <span class="text-xs font-semibold text-slate-800">Need a basic text logo</span>
+            </label>
+          </div>
+
+          <!-- Optional Client Logo File Preview Box -->
+          <div class="flex flex-wrap items-center gap-4 p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/50">
+            <label for="clientLogoInput" class="no-print cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:border-cyan-500 text-xs font-semibold text-slate-700 shadow-sm transition">
+              <svg class="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Attach Logo Preview (Optional)</span>
+            </label>
+            <input type="file" id="clientLogoInput" accept="image/*" class="hidden" />
+            <div id="clientLogoPreviewWrap" class="hidden items-center gap-3">
+              <img id="clientLogoPreviewImg" src="" alt="Client Logo Preview" class="w-12 h-12 rounded-lg object-contain bg-white border border-slate-200 p-1" />
+              <div>
+                <p id="clientLogoFileName" class="text-xs font-semibold text-slate-800"></p>
+                <p class="text-[11px] text-slate-500">Remember to also send this image file in our text thread!</p>
+              </div>
+            </div>
+            <span id="clientLogoHint" class="text-xs text-slate-500">PNG, JPG, or SVG — you can also just text it directly to (325) 338-7317.</span>
+          </div>
+        </div>
+
+        <!-- Brand Vibe Selector Pills -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-slate-800 mb-2">
+            Website Style / Vibe <span class="text-xs font-normal text-slate-400">(Pick 1 or more)</span>
+          </label>
+          <div id="vibePills" class="flex flex-wrap gap-2.5">
+            <button type="button" data-vibe="Clean & Modern" class="vibe-pill px-4 py-2 rounded-full text-xs font-semibold border border-cyan-500 bg-cyan-50 text-cyan-800 transition">
+              ✨ Clean &amp; Modern
+            </button>
+            <button type="button" data-vibe="Luxury & Sleek" class="vibe-pill px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-slate-400 transition">
+              💎 Luxury &amp; Sleek
+            </button>
+            <button type="button" data-vibe="Bold & Energetic" class="vibe-pill px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-slate-400 transition">
+              ⚡ Bold &amp; Energetic
+            </button>
+            <button type="button" data-vibe="Warm & Friendly" class="vibe-pill px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-slate-400 transition">
+              ☀️ Warm &amp; Friendly
+            </button>
+            <button type="button" data-vibe="Industrial & Tough" class="vibe-pill px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-slate-400 transition">
+              🛡️ Industrial &amp; Tough
+            </button>
+          </div>
+        </div>
+
+        <!-- Preferred Brand Colors -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-slate-800 mb-2">
+            Preferred Brand Colors <span class="text-xs font-normal text-slate-400">(Pick up to 3 colors or type color names)</span>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <!-- Color 1 -->
+            <div class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-300 bg-white">
+              <input type="color" id="colorPicker1" value="#0B132B" aria-label="Primary Brand Color" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent shrink-0" />
+              <div class="flex-1 min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Primary Color</span>
+                <input type="text" id="colorText1" value="Deep Navy (#0B132B)" placeholder="e.g., Navy or #0B132B"
+                  class="track-field w-full text-xs font-medium text-slate-800 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Color 2 -->
+            <div class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-300 bg-white">
+              <input type="color" id="colorPicker2" value="#00B4D8" aria-label="Accent Brand Color" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent shrink-0" />
+              <div class="flex-1 min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Accent Color</span>
+                <input type="text" id="colorText2" value="Electric Cyan (#00B4D8)" placeholder="e.g., Gold, Pink, Cyan"
+                  class="track-field w-full text-xs font-medium text-slate-800 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Color 3 -->
+            <div class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-300 bg-white">
+              <input type="color" id="colorPicker3" value="#F8FAFC" aria-label="Background / Neutral Color" class="w-9 h-9 rounded-lg border-0 cursor-pointer bg-transparent shrink-0" />
+              <div class="flex-1 min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Background / 3rd</span>
+                <input type="text" id="colorText3" value="Crisp White (#F8FAFC)" placeholder="e.g., White, Cream, Black"
+                  class="track-field w-full text-xs font-medium text-slate-800 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes on Photos & Media -->
+        <div>
+          <label for="photoNotes" class="block text-sm font-semibold text-slate-800 mb-1.5">
+            Photos &amp; Extra Notes
+          </label>
+          <textarea id="photoNotes" name="photoNotes" rows="3" placeholder="Let us know what photos you'll text over (work portfolio, before/after shots, storefront, products) or any special features you'd like on your website..."
+            class="track-field w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition"></textarea>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ACTION BUTTONS (CLIENT OUTPUT)                            -->
+      <!-- ========================================================= -->
+      <div class="no-print bg-navy-900 rounded-2xl p-5 sm:p-7 text-white shadow-xl border border-navy-700">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-white">Ready to Send Your Info?</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              Copy your formatted summary and paste it into our text message at <span class="text-cyan-400 font-semibold">(325) 338-7317</span>, or save a PDF copy.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Primary Action: Copy Formatted Summary -->
+          <button type="button" id="copySummaryBtn" class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-navy-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span>Copy Formatted Summary to Text/Email</span>
+          </button>
+
+          <!-- Secondary Action: Print / Save PDF -->
+          <button type="button" id="printPdfBtn" class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-semibold text-sm border border-slate-600 transition cursor-pointer">
+            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Download / Print Intake Sheet (PDF)</span>
+          </button>
+        </div>
+
+        <!-- Live Preview Accordion of Client Summary -->
+        <div class="mt-5 pt-4 border-t border-navy-700/80">
+          <button type="button" id="toggleSummaryPreviewBtn" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5">
+            <span>Preview Formatted Text Summary</span>
+            <svg id="summaryChevron" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="summaryPreviewBox" class="hidden mt-3">
+            <textarea id="formattedSummaryOutput" readonly rows="10" class="w-full rounded-xl bg-navy-950 border border-navy-700 p-3.5 text-xs font-mono text-slate-200 focus:outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- BUILDER MODE DRAWER (BOLT.NEW PROMPT GENERATOR)           -->
+      <!-- ========================================================= -->
+      <div id="builderDrawer" class="no-print hidden bg-slate-900 text-slate-100 rounded-2xl border-2 border-gold-500/60 p-5 sm:p-7 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-400 font-mono text-xs font-bold uppercase tracking-wider">Builder Mode</span>
+            <h3 class="text-base sm:text-lg font-bold text-white">Auto-Generated Bolt.new Website Prompt</h3>
+          </div>
+          <button type="button" id="copyBoltPromptBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs shadow transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span>Copy Bolt.new Prompt</span>
+          </button>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">
+          Paste this directly into <strong class="text-slate-200">Bolt.new</strong> to generate the client's full responsive website, then push to GitHub and deploy on Vercel.
+        </p>
+        <textarea id="boltPromptOutput" readonly rows="13" class="w-full rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs font-mono text-cyan-300 leading-relaxed focus:outline-none"></textarea>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- Branded Footer -->
+  <footer class="no-print bg-navy-950 text-slate-400 border-t border-navy-800 py-6 px-4 sm:px-6 mt-auto">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <p class="text-center sm:text-left font-medium text-slate-300">
+        Force PWS Site Builder &bull; Powered by <span class="text-white font-semibold">Force Power-Washing Solutions</span> &bull; <a href="tel:3253387317" class="text-cyan-400 hover:underline">(325) 338-7317</a>
+      </p>
+      <button type="button" id="toggleBuilderModeBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-300 hover:text-gold-400 font-semibold transition cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+        </svg>
+        <span id="builderBtnLabel">Builder View: Generate Bolt.new Prompt</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      // --- State Management ---
+      let serviceCount = 0;
+      const selectedVibes = new Set(['Clean & Modern']);
+
+      // --- DOM References ---
+      const servicesList = document.getElementById('servicesList');
+      const addServiceBtn = document.getElementById('addServiceBtn');
+      const progressBar = document.getElementById('progressBar');
+      const progressText = document.getElementById('progressText');
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastMsg = document.getElementById('toastMsg');
+
+      // --- Helper: Show Toast Notification ---
+      let toastTimeout;
+      function showToast(title, message) {
+        toastTitle.textContent = title;
+        toastMsg.textContent = message;
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('translate-y-24', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 3500);
+      }
+
+      // --- Helper: Reliable Clipboard Copy (Works inside iframes & mobile browsers) ---
+      function copyTextToClipboard(text, successTitle, successMessage) {
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          tempArea.setSelectionRange(0, 99999);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          if (ok) {
+            showToast(successTitle, successMessage);
+            return;
+          }
+        } catch (err) {
+          console.error('Fallback copy failed:', err);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successTitle, successMessage))
+            .catch(() => showToast('Select & Copy Text', 'Use the preview box below to copy your text.'));
+        }
+      }
+
+      // --- Owner Logo Upload & LocalStorage Persistence ---
+      const ownerLogoUpload = document.getElementById('ownerLogoUpload');
+      const defaultSvgLogo = document.getElementById('defaultSvgLogo');
+      const customBrandLogoImg = document.getElementById('customBrandLogoImg');
+      const resetLogoBtn = document.getElementById('resetLogoBtn');
+      const logoUploadLabel = document.getElementById('logoUploadLabel');
+
+      function applySavedOwnerLogo() {
+        try {
+          const savedLogo = localStorage.getItem('fpws_custom_brand_logo');
+          if (savedLogo) {
+            customBrandLogoImg.src = savedLogo;
+            customBrandLogoImg.classList.remove('hidden');
+            defaultSvgLogo.classList.add('hidden');
+            resetLogoBtn.classList.remove('hidden');
+            logoUploadLabel.textContent = 'Change Logo';
+          }
+        } catch (e) {
+          console.warn('localStorage unavailable:', e);
+        }
+      }
+
+      ownerLogoUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          const dataUrl = evt.target.result;
+          customBrandLogoImg.src = dataUrl;
+          customBrandLogoImg.classList.remove('hidden');
+          defaultSvgLogo.classList.add('hidden');
+          resetLogoBtn.classList.remove('hidden');
+          logoUploadLabel.textContent = 'Change Logo';
+          try {
+            localStorage.setItem('fpws_custom_brand_logo', dataUrl);
+          } catch (err) {
+            console.warn('Could not persist logo in localStorage:', err);
+          }
+          showToast('Company Logo Updated', 'Your Force PWS logo is now displayed in the header.');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      resetLogoBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem('fpws_custom_brand_logo');
+        } catch (e) {}
+        customBrandLogoImg.src = '';
+        customBrandLogoImg.classList.add('hidden');
+        defaultSvgLogo.classList.remove('hidden');
+        resetLogoBtn.classList.add('hidden');
+        logoUploadLabel.textContent = 'Swap Company Logo';
+        ownerLogoUpload.value = '';
+        showToast('Default Emblem Restored', 'Force PWS shield emblem is active.');
+      });
+
+      // --- Dynamic Services & Pricing Rows ---
+      function createServiceRow(nameVal = '', priceVal = '', descVal = '') {
+        serviceCount++;
+        const rowId = `service-row-${serviceCount}`;
+        const row = document.createElement('div');
+        row.id = rowId;
+        row.className = 'service-row p-4 rounded-xl bg-slate-50/90 border border-slate-200/90 transition';
+
+        row.innerHTML = `
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="service-badge text-xs font-bold uppercase tracking-wider text-navy-800">Service / Package</span>
+            <button type="button" class="remove-service-btn no-print text-xs font-medium text-slate-400 hover:text-rose-600 transition" title="Remove service">
+              Remove
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <input type="text" class="svc-name track-field w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                placeholder="Service Name (e.g., Full Glam Makeup / Soft Wash Package)" value="${nameVal}" />
+            </div>
+            <div>
+              <input type="text" class="svc-price track-field w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                placeholder="Price (e.g., $75 or Starting at $50)" value="${priceVal}" />
+            </div>
+            <div class="sm:col-span-3">
+              <input type="text" class="svc-desc track-field w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                placeholder="Short description of what's included or how long it takes..." value="${descVal}" />
+            </div>
+          </div>
+        `;
+
+        const removeBtn = row.querySelector('.remove-service-btn');
+        removeBtn.addEventListener('click', () => {
+          if (document.querySelectorAll('.service-row').length > 1) {
+            row.remove();
+            renumberServices();
+            updateOutputsAndProgress();
+          } else {
+            showToast('Keep at Least One Row', 'You can leave blank rows empty if you only have one service.');
+          }
+        });
+
+        row.querySelectorAll('input').forEach(inp => {
+          inp.addEventListener('input', updateOutputsAndProgress);
+        });
+
+        servicesList.appendChild(row);
+        renumberServices();
+      }
+
+      function renumberServices() {
+        document.querySelectorAll('.service-row').forEach((row, idx) => {
+          const badge = row.querySelector('.service-badge');
+          if (badge) badge.textContent = `Service / Package #${idx + 1}`;
+        });
+      }
+
+      addServiceBtn.addEventListener('click', () => {
+        createServiceRow();
+        updateOutputsAndProgress();
+      });
+
+      // Initialize with 3 clean service rows
+      createServiceRow();
+      createServiceRow();
+      createServiceRow();
+
+      // --- Booking Preference Conditional Logic ---
+      const bookingRadios = document.querySelectorAll('input[name="bookingType"]');
+      const existingAppPanel = document.getElementById('existingAppPanel');
+      const websiteFormPanel = document.getElementById('websiteFormPanel');
+      const bookingCardExisting = document.getElementById('bookingCardExisting');
+      const bookingCardForm = document.getElementById('bookingCardForm');
+
+      bookingRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          if (radio.value === 'existing_app' && radio.checked) {
+            existingAppPanel.classList.remove('hidden');
+            websiteFormPanel.classList.add('hidden');
+            bookingCardExisting.classList.add('border-cyan-500', 'bg-cyan-50/40');
+            bookingCardExisting.classList.remove('border-slate-200', 'bg-white');
+            bookingCardForm.classList.remove('border-cyan-500', 'bg-cyan-50/40');
+            bookingCardForm.classList.add('border-slate-200', 'bg-white');
+          } else if (radio.value === 'website_form' && radio.checked) {
+            existingAppPanel.classList.add('hidden');
+            websiteFormPanel.classList.remove('hidden');
+            bookingCardForm.classList.add('border-cyan-500', 'bg-cyan-50/40');
+            bookingCardForm.classList.remove('border-slate-200', 'bg-white');
+            bookingCardExisting.classList.remove('border-cyan-500', 'bg-cyan-50/40');
+            bookingCardExisting.classList.add('border-slate-200', 'bg-white');
+          }
+          updateOutputsAndProgress();
+        });
+      });
+
+      // --- Brand Vibe Pill Toggles ---
+      document.querySelectorAll('.vibe-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const vibe = pill.getAttribute('data-vibe');
+          if (selectedVibes.has(vibe)) {
+            if (selectedVibes.size > 1) {
+              selectedVibes.delete(vibe);
+              pill.classList.remove('border-cyan-500', 'bg-cyan-50', 'text-cyan-800');
+              pill.classList.add('border-slate-300', 'bg-white', 'text-slate-700');
+            }
+          } else {
+            selectedVibes.add(vibe);
+            pill.classList.add('border-cyan-500', 'bg-cyan-50', 'text-cyan-800');
+            pill.classList.remove('border-slate-300', 'bg-white', 'text-slate-700');
+          }
+          updateOutputsAndProgress();
+        });
+      });
+
+      // --- Sync Color Pickers with Text Inputs ---
+      [1, 2, 3].forEach(num => {
+        const picker = document.getElementById(`colorPicker${num}`);
+        const text = document.getElementById(`colorText${num}`);
+        picker.addEventListener('input', () => {
+          text.value = picker.value.toUpperCase();
+          updateOutputsAndProgress();
+        });
+      });
+
+      // --- Client Logo Upload Preview ---
+      const clientLogoInput = document.getElementById('clientLogoInput');
+      const clientLogoPreviewWrap = document.getElementById('clientLogoPreviewWrap');
+      const clientLogoPreviewImg = document.getElementById('clientLogoPreviewImg');
+      const clientLogoFileName = document.getElementById('clientLogoFileName');
+      const clientLogoHint = document.getElementById('clientLogoHint');
+
+      clientLogoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          clientLogoPreviewImg.src = evt.target.result;
+          clientLogoFileName.textContent = file.name;
+          clientLogoPreviewWrap.classList.remove('hidden');
+          clientLogoPreviewWrap.classList.add('flex');
+          clientLogoHint.classList.add('hidden');
+          const radioPreview = document.querySelector('input[name="logoStatus"][value="Uploaded preview below"]');
+          if (radioPreview) radioPreview.checked = true;
+          updateOutputsAndProgress();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // --- Collect All Form Data ---
+      function getFormData() {
+        const services = [];
+        document.querySelectorAll('.service-row').forEach(row => {
+          const name = row.querySelector('.svc-name').value.trim();
+          const price = row.querySelector('.svc-price').value.trim();
+          const desc = row.querySelector('.svc-desc').value.trim();
+          if (name || price || desc) {
+            services.push({
+              name: name || 'Service',
+              price: price || 'Contact for pricing',
+              desc: desc || ''
+            });
+          }
+        });
+
+        const bookingType = document.querySelector('input[name="bookingType"]:checked')?.value || 'existing_app';
+        const selectedFormFields = Array.from(document.querySelectorAll('input[name="formFields"]:checked')).map(cb => cb.value);
+        const logoStatus = document.querySelector('input[name="logoStatus"]:checked')?.value || 'I will text/email my logo file';
+
+        return {
+          businessName: document.getElementById('businessName').value.trim(),
+          tagline: document.getElementById('tagline').value.trim(),
+          businessDesc: document.getElementById('businessDesc').value.trim(),
+          serviceArea: document.getElementById('serviceArea').value.trim(),
+          businessHours: document.getElementById('businessHours').value.trim(),
+          services,
+          businessPhone: document.getElementById('businessPhone').value.trim(),
+          businessEmail: document.getElementById('businessEmail').value.trim(),
+          bookingType,
+          bookingAppName: document.getElementById('bookingAppName').value.trim(),
+          bookingAppUrl: document.getElementById('bookingAppUrl').value.trim(),
+          selectedFormFields,
+          socialInstagram: document.getElementById('socialInstagram').value.trim(),
+          socialFacebook: document.getElementById('socialFacebook').value.trim(),
+          socialTikTok: document.getElementById('socialTikTok').value.trim(),
+          socialOther: document.getElementById('socialOther').value.trim(),
+          logoStatus,
+          vibes: Array.from(selectedVibes),
+          color1: document.getElementById('colorText1').value.trim(),
+          color2: document.getElementById('colorText2').value.trim(),
+          color3: document.getElementById('colorText3').value.trim(),
+          photoNotes: document.getElementById('photoNotes').value.trim()
+        };
+      }
+
+      // --- Format Plain-Text Summary for Client SMS / Email ---
+      function generateFormattedSummary(data) {
+        const lines = [];
+        lines.push('====================================');
+        lines.push('FORCE PWS SITE BUILDER — CLIENT INFO');
+        lines.push('====================================');
+        lines.push('');
+        lines.push('1. BUSINESS BASICS');
+        lines.push(`• Business Name: ${data.businessName || '[Not provided]'}`);
+        if (data.tagline) lines.push(`• Tagline: ${data.tagline}`);
+        lines.push(`• About / Intro: ${data.businessDesc || '[Not provided]'}`);
+        lines.push(`• Location / Service Area: ${data.serviceArea || '[Not provided]'}`);
+        lines.push(`• Business Hours: ${data.businessHours || '[Not provided]'}`);
+        lines.push('');
+
+        lines.push('2. SERVICES & PRICING');
+        if (data.services.length > 0) {
+          data.services.forEach((s, i) => {
+            lines.push(`• ${i + 1}. ${s.name} — ${s.price}${s.desc ? ` (${s.desc})` : ''}`);
+          });
+        } else {
+          lines.push('• [No services listed yet]');
+        }
+        lines.push('');
+
+        lines.push('3. CONTACT & BOOKING SETUP');
+        lines.push(`• Phone: ${data.businessPhone || '[Not provided]'}`);
+        lines.push(`• Email: ${data.businessEmail || '[Not provided]'}`);
+        if (data.bookingType === 'existing_app') {
+          lines.push(`• Booking Setup: Existing App (${data.bookingAppName || 'App name TBD'})`);
+          if (data.bookingAppUrl) lines.push(`• Booking Link: ${data.bookingAppUrl}`);
+        } else {
+          lines.push(`• Booking Setup: Custom Website Request Form`);
+          lines.push(`• Desired Form Fields: ${data.selectedFormFields.join(', ') || 'Standard contact fields'}`);
+        }
+        const socials = [];
+        if (data.socialInstagram) socials.push(`IG: ${data.socialInstagram}`);
+        if (data.socialFacebook) socials.push(`FB: ${data.socialFacebook}`);
+        if (data.socialTikTok) socials.push(`TikTok: ${data.socialTikTok}`);
+        if (data.socialOther) socials.push(`Other: ${data.socialOther}`);
+        lines.push(`• Social Media: ${socials.length ? socials.join(' | ') : 'None listed'}`);
+        lines.push('');
+
+        lines.push('4. LOOK, BRANDING & PHOTOS');
+        lines.push(`• Logo: ${data.logoStatus}`);
+        lines.push(`• Style / Vibe: ${data.vibes.join(', ')}`);
+        lines.push(`• Brand Colors: ${[data.color1, data.color2, data.color3].filter(Boolean).join(', ')}`);
+        if (data.photoNotes) lines.push(`• Photos & Notes: ${data.photoNotes}`);
+        lines.push('');
+        lines.push('Submitted via Force PWS Site Builder');
+        return lines.join('\n');
+      }
+
+      // --- Generate Ready-to-Paste Bolt.new Prompt ---
+      function generateBoltPrompt(data) {
+        const biz = data.businessName || '[Client Business Name]';
+        const servicesBlock = data.services.length
+          ? data.services.map(s => `- ${s.name} (${s.price})${s.desc ? `: ${s.desc}` : ''}`).join('\n')
+          : '- [Add client services & pricing here]';
+
+        const bookingInstructions = data.bookingType === 'existing_app'
+          ? `All "Book Now" and CTA buttons must link directly to their ${data.bookingAppName || 'booking'} page${data.bookingAppUrl ? ` at: ${data.bookingAppUrl}` : ' (use a placeholder booking link "#book" that can be swapped easily)'}. Also include a quick Click-to-Call button for ${data.businessPhone || 'their phone number'}.`
+          : `Build a clean, interactive "Book an Appointment / Request a Quote" section with a responsive form containing these fields: ${data.selectedFormFields.join(', ')}. Include client-side validation, a confirmation message upon submission, and clean structure ready to connect to Supabase or an email webhook (${data.businessEmail || 'client email'}).`;
+
+        const socialList = [
+          data.socialInstagram ? `Instagram: ${data.socialInstagram}` : '',
+          data.socialFacebook ? `Facebook: ${data.socialFacebook}` : '',
+          data.socialTikTok ? `TikTok: ${data.socialTikTok}` : '',
+          data.socialOther ? `Other: ${data.socialOther}` : ''
+        ].filter(Boolean).join(', ');
+
+        return `Build a modern, high-converting, mobile-first single-page business website for "${biz}".
+
+BRANDING & DESIGN:
+- Style & Vibe: ${data.vibes.join(', ')}
+- Color Palette: Primary ${data.color1 || '#0B132B'}, Accent ${data.color2 || '#00B4D8'}, Background/Neutral ${data.color3 || '#F8FAFC'}
+- Typography: Clean modern sans-serif (Inter / Plus Jakarta Sans) with strong contrast and clear visual hierarchy.
+- Logo: ${data.logoStatus === 'Need a clean text/icon logo created' ? `Create a sharp, custom inline SVG icon + typography logo for "${biz}".` : `Include a clean header logo slot for "${biz}" with an easy-to-replace image/SVG setup.`}
+
+BUSINESS DETAILS:
+- Business Name: ${biz}
+${data.tagline ? `- Tagline: "${data.tagline}"\n` : ''}- Homepage Intro / About: ${data.businessDesc || `Professional, reliable services tailored to our clients in ${data.serviceArea || 'the local area'}.`}
+- Location / Service Area: ${data.serviceArea || 'Local Service Area'}
+- Hours of Operation: ${data.businessHours || 'Contact for availability'}
+- Phone: ${data.businessPhone || '(555) 000-0000'}
+- Email: ${data.businessEmail || 'contact@business.com'}
+${socialList ? `- Social Links (include in header/footer): ${socialList}\n` : ''}
+SERVICES & PRICING SECTION:
+Display these services in clean, responsive cards with clear pricing and "Book This Service" buttons:
+${servicesBlock}
+
+BOOKING & CALL-TO-ACTION SETUP:
+${bookingInstructions}
+
+REQUIRED PAGE SECTIONS:
+1. Sticky responsive navbar with business logo, section links (Services, About, Reviews/Gallery, Contact), and a prominent "Book Now" button.
+2. Hero section with strong headline, tagline, homepage intro, primary "Book Now" button, and secondary "Call Now" button.
+3. Services & Pricing grid showcasing each offering clearly.
+4. About & Why Choose Us section highlighting local service area (${data.serviceArea || 'local community'}), hours, and trust badges.
+5. Photo Gallery / Portfolio section with clean placeholder cards ready for client photos (${data.photoNotes || 'work portfolio & showcase images'}).
+6. Booking / Contact section + clean Footer with hours, contact info, and social media icons.`;
+      }
+
+      // --- Update Progress Bar & Live Output Previews ---
+      function updateOutputsAndProgress() {
+        const data = getFormData();
+        document.getElementById('formattedSummaryOutput').value = generateFormattedSummary(data);
+        document.getElementById('boltPromptOutput').value = generateBoltPrompt(data);
+
+        // Calculate meaningful completion percentage across key milestones
+        let score = 0;
+        const totalPoints = 8;
+        if (data.businessName) score++;
+        if (data.businessDesc) score++;
+        if (data.serviceArea) score++;
+        if (data.businessHours) score++;
+        if (data.services.length > 0) score++;
+        if (data.businessPhone || data.businessEmail) score++;
+        if (data.bookingAppName || data.bookingAppUrl || data.bookingType === 'website_form') score++;
+        if (data.color1 || data.photoNotes) score++;
+
+        const pct = Math.round((score / totalPoints) * 100);
+        progressBar.style.width = `${pct}%`;
+        progressText.textContent = `${pct}% Complete`;
+      }
+
+      // Attach listeners to all tracked fields
+      document.querySelectorAll('.track-field, input[type="radio"], input[type="checkbox"]').forEach(el => {
+        el.addEventListener('input', updateOutputsAndProgress);
+        el.addEventListener('change', updateOutputsAndProgress);
+      });
+
+      // --- Validation Helper ---
+      function validateForm() {
+        const data = getFormData();
+        let valid = true;
+
+        const errBiz = document.getElementById('err-businessName');
+        const bizInput = document.getElementById('businessName');
+        if (!data.businessName) {
+          errBiz.classList.remove('hidden');
+          bizInput.classList.add('border-rose-500');
+          valid = false;
+        } else {
+          errBiz.classList.add('hidden');
+          bizInput.classList.remove('border-rose-500');
+        }
+
+        const errContact = document.getElementById('err-contact');
+        const phoneInput = document.getElementById('businessPhone');
+        if (!data.businessPhone && !data.businessEmail) {
+          errContact.classList.remove('hidden');
+          phoneInput.classList.add('border-rose-500');
+          valid = false;
+        } else {
+          errContact.classList.add('hidden');
+          phoneInput.classList.remove('border-rose-500');
+        }
+
+        if (!valid) {
+          showToast('Missing Required Info', 'Please fill in your Business Name and Phone/Email first.');
+          const firstErr = document.querySelector('.border-rose-500');
+          if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return valid;
+      }
+
+      // --- Action Buttons ---
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        if (!validateForm()) return;
+        const summary = generateFormattedSummary(getFormData());
+        document.getElementById('formattedSummaryOutput').value = summary;
+        copyTextToClipboard(
+          summary,
+          'Summary Copied!',
+          'Paste it into your text message to (325) 338-7317.'
+        );
+      });
+
+      document.getElementById('printPdfBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Toggle Summary Preview Box
+      const toggleSummaryPreviewBtn = document.getElementById('toggleSummaryPreviewBtn');
+      const summaryPreviewBox = document.getElementById('summaryPreviewBox');
+      const summaryChevron = document.getElementById('summaryChevron');
+
+      toggleSummaryPreviewBtn.addEventListener('click', () => {
+        summaryPreviewBox.classList.toggle('hidden');
+        summaryChevron.classList.toggle('rotate-180');
+        updateOutputsAndProgress();
+      });
+
+      // Toggle Builder Mode Drawer (Bolt.new Prompt Generator)
+      const toggleBuilderModeBtn = document.getElementById('toggleBuilderModeBtn');
+      const builderDrawer = document.getElementById('builderDrawer');
+      const builderBtnLabel = document.getElementById('builderBtnLabel');
+
+      toggleBuilderModeBtn.addEventListener('click', () => {
+        const isHidden = builderDrawer.classList.contains('hidden');
+        updateOutputsAndProgress();
+        if (isHidden) {
+          builderDrawer.classList.remove('hidden');
+          builderBtnLabel.textContent = 'Hide Builder View';
+          builderDrawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          builderDrawer.classList.add('hidden');
+          builderBtnLabel.textContent = 'Builder View: Generate Bolt.new Prompt';
+        }
+      });
+
+      document.getElementById('copyBoltPromptBtn').addEventListener('click', () => {
+        const promptText = generateBoltPrompt(getFormData());
+        document.getElementById('boltPromptOutput').value = promptText;
+        copyTextToClipboard(
+          promptText,
+          'Bolt.new Prompt Copied!',
+          'Ready to paste into Bolt.new to build the site.'
+        );
+      });
+
+      // Clear Form Button
+      document.getElementById('clearFormBtn').addEventListener('click', () => {
+        document.getElementById('intakeForm').reset();
+        servicesList.innerHTML = '';
+        serviceCount = 0;
+        createServiceRow();
+        createServiceRow();
+        createServiceRow();
+        clientLogoPreviewWrap.classList.add('hidden');
+        clientLogoPreviewWrap.classList.remove('flex');
+        clientLogoHint.classList.remove('hidden');
+        existingAppPanel.classList.remove('hidden');
+        websiteFormPanel.classList.add('hidden');
+        updateOutputsAndProgress();
+        showToast('Form Cleared', 'Ready for a new client intake.');
+      });
+
+      // Initialize on load
+      applySavedOwnerLogo();
+      updateOutputsAndProgress();
+    })();
+  </script>
+</body>
+</html>
